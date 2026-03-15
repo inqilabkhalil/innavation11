@@ -1,0 +1,600 @@
+/* ============================================================
+   WEDDING INVITATION — style.css
+   Premium, Romantic, Elegant
+   ============================================================ */
+
+/* ---- RESET & BASE ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  background: #f7f2ec;
+  font-family: 'Cormorant Garamond', serif;
+  color: #3a2a1a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- PETAL CANVAS ---- */
+#petalCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+#petalCanvas.visible { opacity: 1; }
+
+/* ============================================================
+   INTRO OVERLAY
+   ============================================================ */
+#introOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: radial-gradient(ellipse at center, #fdf6ee 0%, #f0e6d2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+#introOverlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---- GIFT BOX ---- */
+.gift-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.box-lid {
+  position: relative;
+  width: 180px;
+  height: 52px;
+  background: linear-gradient(145deg, #f8f0e3 0%, #ecdfc8 100%);
+  border: 1.5px solid #d6bc8e;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 -3px 16px rgba(180,140,80,0.15);
+  z-index: 2;
+  transform-origin: center top;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: visible;
+}
+.box-lid.opened {
+  transform: rotateX(-115deg) translateY(-10px);
+}
+
+.box-body {
+  width: 180px;
+  height: 140px;
+  background: linear-gradient(160deg, #fdf6ee 0%, #f0e3ca 100%);
+  border: 1.5px solid #d6bc8e;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 8px 32px rgba(180,140,80,0.18);
+  position: relative;
+  z-index: 1;
+}
+
+/* Ribbon cross lines on lid */
+.ribbon-h {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(to right, #c9a84c, #f0d98a, #c9a84c);
+  transform: translateY(-50%);
+  transition: opacity 0.4s ease;
+}
+.ribbon-v {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 100%;
+  background: linear-gradient(to bottom, #c9a84c, #f0d98a, #c9a84c);
+  transform: translateX(-50%);
+  transition: opacity 0.4s ease;
+}
+
+/* ---- BOW ---- */
+.ribbon-bow {
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  z-index: 10;
+}
+
+.bow-left, .bow-right {
+  position: absolute;
+  width: 38px;
+  height: 28px;
+  border-radius: 50% 0 50% 0;
+  background: linear-gradient(135deg, #e8c86a, #c9a84c);
+  border: 1.5px solid #b8942a;
+  top: 0;
+}
+.bow-left {
+  left: 0;
+  transform: rotate(-30deg);
+  transform-origin: right center;
+}
+.bow-right {
+  right: 0;
+  transform: rotate(30deg);
+  transform-origin: left center;
+}
+.bow-knot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #f5e080, #c9a84c);
+  border: 1.5px solid #b8942a;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -20%);
+  z-index: 2;
+}
+
+.ribbon-bow.untied {
+  transform: translateX(-50%) rotate(25deg) translateY(-30px);
+  opacity: 0;
+}
+
+/* ---- HINT TEXT ---- */
+.box-hint {
+  margin-top: 22px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: #9a7a4a;
+  animation: hintPulse 2.2s ease-in-out infinite;
+}
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* ---- RISING CARD (transition piece) ---- */
+.rising-card {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  width: 160px;
+  height: 200px;
+  background: #fdf9f3;
+  border: 1px solid #ddd0b8;
+  border-radius: 2px;
+  box-shadow: 0 2px 20px rgba(180,140,80,0.2);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+.rising-card.rise {
+  transform: translateX(-50%) translateY(-120%);
+  opacity: 1;
+}
+
+/* ============================================================
+   INVITATION WRAP
+   ============================================================ */
+.invitation-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px 80px;
+  background: radial-gradient(ellipse at center, #fdf6ee 0%, #f0e6d2 100%);
+}
+.invitation-wrap.hidden {
+  display: none;
+}
+
+/* ============================================================
+   INVITATION CARD
+   ============================================================ */
+.invitation-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: #fdfaf5;
+  border: 1px solid #e8d8be;
+  box-shadow:
+    0 2px 6px rgba(180,140,80,0.08),
+    0 12px 48px rgba(180,140,80,0.14),
+    0 32px 80px rgba(60,30,10,0.10),
+    inset 0 0 0 8px rgba(253,250,245,0.8),
+    inset 0 0 0 9px rgba(200,170,110,0.20);
+  border-radius: 2px;
+  overflow: hidden;
+  animation: cardReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============================================================
+   FLORAL DECORATIONS
+   ============================================================ */
+.floral-top {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  height: 160px;
+  margin-bottom: -20px;
+}
+.floral-top svg {
+  width: 100%;
+  height: 100%;
+}
+.floral-bottom {
+  position: relative;
+  width: 100%;
+  height: 60px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.floral-bottom svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================
+   PAGE DOTS
+   ============================================================ */
+.page-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 0 8px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: transparent;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d6bc8e;
+  opacity: 0.4;
+  cursor: pointer;
+  transition: opacity 0.3s, transform 0.3s, background 0.3s;
+}
+.dot.active {
+  opacity: 1;
+  background: #c9a84c;
+  transform: scale(1.35);
+}
+
+/* ============================================================
+   PAGES (common)
+   ============================================================ */
+.page {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 40px 36px;
+  animation: pageFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.page.active {
+  display: flex;
+}
+@keyframes pageFadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- LABEL SMALL ---- */
+.label-small {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #c9a84c;
+  margin-bottom: 10px;
+}
+
+/* ---- ORNAMENT DIVIDER ---- */
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 240px;
+  margin: 8px auto 14px;
+}
+.orn-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #c9a84c, transparent);
+}
+.orn-diamond {
+  font-size: 9px;
+  color: #c9a84c;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   PAGE 1 — COVER
+   ============================================================ */
+.page-cover {}
+
+.couple-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(52px, 14vw, 78px);
+  font-weight: 400;
+  color: #c9a84c;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+.ampersand {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(28px, 8vw, 44px);
+  color: #9a7a4a;
+  margin: 2px 0;
+  line-height: 1;
+}
+.romantic-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: #7a5c34;
+  letter-spacing: 0.06em;
+  margin-top: 6px;
+  margin-bottom: 26px;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   PAGE TITLE
+   ============================================================ */
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 7vw, 34px);
+  font-weight: 400;
+  font-style: italic;
+  color: #3a2a1a;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+/* ============================================================
+   BODY TEXT
+   ============================================================ */
+.body-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: #4a3420;
+  letter-spacing: 0.02em;
+  max-width: 360px;
+}
+.body-text.italic {
+  font-style: italic;
+  color: #5a3e22;
+}
+.mt1 { margin-top: 14px; }
+
+/* ============================================================
+   PAGE 3 — DATE
+   ============================================================ */
+.date-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0 28px;
+}
+.date-day {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9a7a4a;
+}
+.date-number {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(56px, 18vw, 82px);
+  font-weight: 700;
+  color: #c9a84c;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.date-month {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 5.5vw, 28px);
+  font-style: italic;
+  color: #3a2a1a;
+  letter-spacing: 0.06em;
+}
+.date-time {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: #7a5c34;
+  font-weight: 500;
+}
+.date-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  color: #9a7a4a;
+  text-transform: uppercase;
+}
+.date-divider {
+  width: 1px;
+  height: 22px;
+  background: linear-gradient(to bottom, transparent, #c9a84c, transparent);
+  margin: 2px 0;
+}
+
+/* ============================================================
+   PAGE 4 — VENUE
+   ============================================================ */
+.venue-icon {
+  margin-bottom: 8px;
+  opacity: 0.85;
+}
+.venue-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(17px, 4.5vw, 22px);
+  font-style: italic;
+  color: #3a2a1a;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+.venue-city {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: #9a7a4a;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.map-btn {
+  display: inline-block;
+  padding: 11px 32px;
+  border: 1.5px solid #c9a84c;
+  background: transparent;
+  color: #c9a84c;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+  margin-bottom: 26px;
+}
+.map-btn:hover {
+  background: #c9a84c;
+  color: #fdf9f3;
+}
+
+/* ============================================================
+   PAGE 5 — HEART
+   ============================================================ */
+.closing-block {
+  margin: 26px 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.closing-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(30px, 8vw, 44px);
+  color: #c9a84c;
+  letter-spacing: 0.03em;
+}
+.closing-heart {
+  font-size: 22px;
+  color: #c9a84c;
+  animation: heartBeat 2s ease-in-out infinite;
+}
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.22); }
+  60% { transform: scale(1); }
+  80% { transform: scale(1.12); }
+}
+
+/* ============================================================
+   NAVIGATION BUTTONS
+   ============================================================ */
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 34px;
+  background: linear-gradient(135deg, #d4af5a, #c9a84c);
+  color: #fdf9f3;
+  border: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  box-shadow: 0 3px 14px rgba(180,140,60,0.30);
+  outline: none;
+}
+.nav-btn:hover {
+  background: linear-gradient(135deg, #c9a84c, #b8942a);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 20px rgba(180,140,60,0.40);
+}
+.nav-btn:active {
+  transform: translateY(0);
+}
+.nav-btn.ghost {
+  background: transparent;
+  color: #9a7a4a;
+  border: 1.5px solid #d6bc8e;
+  box-shadow: none;
+}
+.nav-btn.ghost:hover {
+  background: rgba(220,188,130,0.12);
+  color: #7a5c34;
+}
+.nav-btn .arrow {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.page-nav-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 480px) {
+  .invitation-wrap {
+    padding: 20px 8px 60px;
+  }
+  .page {
+    padding: 8px 22px 28px;
+  }
+  .floral-top { height: 120px; }
+  .nav-btn {
+    padding: 10px 22px;
+    font-size: 13px;
+  }
+}
